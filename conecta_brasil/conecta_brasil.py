@@ -29,7 +29,7 @@ def ler_txt(caminho):
             municipio_2 = int(campos[1])
             custo = int(campos[2])
             
-            if (municipio_1 < 1 or municipio_1 > n) or (municipio_2 < 1 or municipio_2 > n): # ---> Confirmar se o txt será exatamente como no exemplo para corrijir a validação.
+            if (municipio_1 < 1 or municipio_1 > n) or (municipio_2 < 1 or municipio_2 > n): 
                 raise ValueError(f"Município inválido na linha {i + 2}.")
             
             if custo <= 0:
