@@ -1,0 +1,77 @@
+=== AVALIAÇÃO EXPERIMENTAL — CONECTA BRASIL ===
+
+Dados dos cenários A, B e C gerados com semente 42 e custos de 1 a 1000.
+Os pares de municípios podem se repetir com custos diferentes.
+Tempo: leitura, seleção e escrita do histórico e do relatório.
+A geração dos dados, as consultas e este resumo não entram no tempo.
+Uma execução por cenário, com tracemalloc ativo durante a medição.
+O tempo inclui a sobrecarga do monitoramento de memória.
+Memória: pico de alocações Python, e não a memória total do processo.
+Os valores podem variar conforme a máquina e a carga de trabalho.
+
+=== CENÁRIO A ===
+
+Municípios analisados: 100
+Conexões disponíveis: 500
+Tempo total de processamento: 0.009694 segundos
+Pico de memória Python: 0.086 MiB
+Conexões selecionadas: 99
+Conexões descartadas: 401
+Grupos independentes restantes: 1
+Custo final da infraestrutura: 12331
+Situação: REDE COMPLETAMENTE CONECTADA
+
+
+
+=== CENÁRIO B ===
+
+Municípios analisados: 5000
+Conexões disponíveis: 25000
+Tempo total de processamento: 0.411661 segundos
+Pico de memória Python: 3.900 MiB
+Conexões selecionadas: 4999
+Conexões descartadas: 20001
+Grupos independentes restantes: 1
+Custo final da infraestrutura: 596508
+Situação: REDE COMPLETAMENTE CONECTADA
+
+
+
+=== CENÁRIO C ===
+
+Municípios analisados: 50000
+Conexões disponíveis: 250000
+Tempo total de processamento: 4.070564 segundos
+Pico de memória Python: 39.596 MiB
+Conexões selecionadas: 49999
+Conexões descartadas: 200001
+Grupos independentes restantes: 1
+Custo final da infraestrutura: 5973036
+Situação: REDE COMPLETAMENTE CONECTADA
+
+
+
+=== CENÁRIO D ===
+
+Municípios analisados: 7
+Conexões disponíveis: 8
+Tempo total de processamento: 0.003199 segundos
+Pico de memória Python: 0.017 MiB
+Conexões selecionadas: 4
+Conexões descartadas: 4
+Grupos independentes restantes: 3
+Custo da infraestrutura parcial: 14
+Situação: PROJETO INVIÁVEL — REDE DESCONECTADA
+Grupos que permaneceram isolados:
+Grupo 2: [1, 2, 3]
+Grupo 4: [4, 5, 6]
+Grupo 7: [7]
+
+
+
+=== TESTES DE CORREÇÃO ===
+
+Rede pequena: APROVADO — custo 6, 2 selecionadas, 1 descartada e municípios 1 e 3 conectados.
+Custos iguais: APROVADO — custo 15, 3 selecionadas, 2 descartadas e todos os municípios conectados.
+Rede desconectada: APROVADO — custo parcial 14, 4 selecionadas e 4 descartadas.
+Grupos confirmados: [1, 2, 3], [4, 5, 6] e [7]. Consultas: 1 e 3 conectados; 1 e 7 desconectados.

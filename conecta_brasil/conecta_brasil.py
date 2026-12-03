@@ -1,5 +1,4 @@
 import os
-import sys
 import time
 
 # === Função que lê o arquivo de entrada e retorna os dados necessários para o processamento ===
@@ -115,9 +114,7 @@ def selecionar_conexoes(n, conexoes, caminho_historico):
     return pai, selecionadas, custo_total, quantidade_grupos
 
 # === Função que gera o relatório final ===
-def gerar_relatorio(municipios, disponiveis, selecionadas, descartadas, custo_disponivel, custo_total, quantidade_grupos, pai, tempo_execucao, caminho):
-    tempo_formatado = f"{tempo_execucao:.2f}".replace(".", ",")
-    
+def gerar_relatorio(municipios, disponiveis, selecionadas, descartadas, custo_disponivel, custo_total, quantidade_grupos, pai, caminho):
     with open(caminho, "w", encoding="utf-8") as arquivo:
         arquivo.write("=== CONECTA BRASIL ===\n\n")
         arquivo.write(f"Municípios analisados: {municipios}\n")
@@ -142,11 +139,9 @@ def gerar_relatorio(municipios, disponiveis, selecionadas, descartadas, custo_di
             arquivo.write(f"Custo total: {custo_total}\n")
             arquivo.write(f"Economia obtida: {economia}\n")
             arquivo.write(f"Economia percentual: {percentual_formatado}%\n\n")
-            arquivo.write(f"Tempo de execução: {tempo_formatado} segundos\n\n")
             arquivo.write("Situação: REDE COMPLETAMENTE CONECTADA\n")
         else:
             arquivo.write(f"Custo da infraestrutura parcial: {custo_total}\n\n")
-            arquivo.write(f"Tempo de execução: {tempo_formatado} segundos\n\n")
             arquivo.write("Situação: PROJETO INVIÁVEL — REDE DESCONECTADA\n")
             arquivo.write("Não é possível interligar todos os municípios com as conexões disponíveis.\n")
             arquivo.write("Grupos que permaneceram isolados:\n")
@@ -165,11 +160,16 @@ def executar_aplicacao(caminho_rede, caminho_saida):
 
     disponiveis = len(conexoes)
     descartadas = len(conexoes) - len(selecionadas)
+    
+    gerar_relatorio(municipios, disponiveis, selecionadas, descartadas, custo_disponivel, custo_total, quantidade_grupos, pai, caminho_relatorio)
+
+    # O tempo inclui a leitura, a seleção, o histórico e a geração do relatório.
     tempo_execucao = time.perf_counter() - inicio
+    tempo_formatado = f"{tempo_execucao:.6f}".replace(".", ",")
+    with open(caminho_relatorio, "a", encoding="utf-8") as arquivo:
+        arquivo.write(f"\nTempo de execução: {tempo_formatado} segundos\n")
     
-    gerar_relatorio(municipios, disponiveis, selecionadas, descartadas, custo_disponivel, custo_total, quantidade_grupos, pai, tempo_execucao, caminho_relatorio)
-    
-    return pai
+    return pai, len(selecionadas), custo_total, descartadas, quantidade_grupos
 
 # === Função que permite ao usuário consultar se dois municípios estão conectados ===
 def consultar_municipios(pai):
@@ -203,7 +203,7 @@ def main():
     caminho_rede = os.path.join(pasta, "rede.txt")
 
     try:
-        pai = executar_aplicacao(caminho_rede, pasta)
+        pai, quantidade_selecionadas, custo_total, descartadas, quantidade_grupos = executar_aplicacao(caminho_rede, pasta)
     except (OSError, ValueError) as erro:
         print(f"Erro: {erro}")
         return 1
@@ -216,4 +216,4 @@ def main():
     return 0
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()
