@@ -1,55 +1,11 @@
 import os
-import random
 import time
 import tracemalloc
 
-from conecta_brasil import executar_aplicacao, is_conectados, listar_grupos
-
-# === Função que gera uma rede conectada no formato do arquivo de entrada ===
-def gerar_rede(caminho, municipios, conexoes, semente):
-    
-    if municipios < 1 or conexoes < municipios - 1:
-        raise ValueError("A rede precisa de pelo menos N - 1 conexões para conectar os municípios.")
-    if municipios == 1 and conexoes > 0:
-        raise ValueError("Este gerador precisa de dois municípios para criar conexões.")
-
-    random.seed(semente)
-
-    with open(caminho, "w", encoding="utf-8") as arquivo:
-        arquivo.write(f"{municipios} {conexoes}\n")
-
-        for municipio in range(2, municipios + 1):
-            anterior = random.randint(1, municipio - 1)
-            custo = random.randint(1, 1000)
-            arquivo.write(f"{anterior} {municipio} {custo}\n")
-
-        for _ in range(conexoes - (municipios - 1)):
-            municipio_1 = random.randint(1, municipios)
-            municipio_2 = random.randint(1, municipios)
-
-            while municipio_1 == municipio_2:
-                municipio_2 = random.randint(1, municipios)
-
-            custo = random.randint(1, 1000)
-            arquivo.write(f"{municipio_1} {municipio_2} {custo}\n")
-
-# === Função que gera uma rede com dois grupos conectados e um município isolado ===
-def gerar_rede_desconectada(caminho):
-    conexoes = [
-        (1, 2, 5),
-        (2, 3, 2),
-        (1, 3, 9),
-        (4, 5, 3),
-        (5, 6, 4),
-        (4, 6, 10),
-        (1, 2, 5),
-        (7, 7, 1)
-    ]
-
-    with open(caminho, "w", encoding="utf-8") as arquivo:
-        arquivo.write(f"7 {len(conexoes)}\n")
-        for municipio_1, municipio_2, custo in conexoes:
-            arquivo.write(f"{municipio_1} {municipio_2} {custo}\n")
+from conecta_brasil import executar_aplicacao
+from gerador_dados import gerar_rede, gerar_rede_desconectada
+from grupos import is_conectados, listar_grupos
+from relatorios import registrar_resultado
 
 # === Executa os testes e mede o desempenho ===
 def executar_testes(caminho_rede, caminho_saida):
@@ -65,33 +21,6 @@ def executar_testes(caminho_rede, caminho_saida):
 
     memoria_consumida = memoria_pico / (1024 * 1024)
     return pai, selecionadas, custo_total, descartadas, quantidade_grupos, tempo_execucao, memoria_consumida
-
-# === Função que registra os resultados de um cenário no resumo dos experimentos ===
-def registrar_resultado(arquivo, nome, municipios, disponiveis, selecionadas, custo_total, descartadas, quantidade_grupos, tempo_execucao, memoria_consumida, pai):
-    tempo_formatado = f"{tempo_execucao:.6f}"
-    memoria_formatada = f"{memoria_consumida:.3f}"
-
-    arquivo.write(f"=== CENÁRIO {nome} ===\n\n")
-    arquivo.write(f"Municípios analisados: {municipios}\n")
-    arquivo.write(f"Conexões disponíveis: {disponiveis}\n")
-    arquivo.write(f"Tempo total de processamento: {tempo_formatado} segundos\n")
-    arquivo.write(f"Pico de memória Python: {memoria_formatada} MiB\n")
-    arquivo.write(f"Conexões selecionadas: {selecionadas}\n")
-    arquivo.write(f"Conexões descartadas: {descartadas}\n")
-    arquivo.write(f"Grupos independentes restantes: {quantidade_grupos}\n")
-
-    if quantidade_grupos == 1:
-        arquivo.write(f"Custo final da infraestrutura: {custo_total}\n")
-        arquivo.write("Situação: REDE COMPLETAMENTE CONECTADA\n")
-    else:
-        arquivo.write(f"Custo da infraestrutura parcial: {custo_total}\n")
-        arquivo.write("Situação: PROJETO INVIÁVEL - REDE DESCONECTADA\n")
-        arquivo.write("Grupos que permaneceram isolados:\n")
-        grupos = listar_grupos(pai)
-        for representante in grupos:
-            arquivo.write(f"Grupo {representante}: {grupos[representante]}\n")
-
-    arquivo.write("\n\n\n")
 
 # === Função que testa uma rede pequena com custo mínimo conhecido ===
 def testar_rede_pequena(pasta):
