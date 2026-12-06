@@ -1,0 +1,25 @@
+=== SENTINELA CYBERSECURITY - RELATÓRIO DE EXECUÇÃO ===
+
+Configuração:
+Quantidade esperada de registros: 2000000
+Taxa desejada de alarmes falsos: 0,100%
+Tamanho do vetor de bits (m): 28755176 bits
+Funções de hash (k): 10
+
+Memória:
+Filtro de Bloom: 3,428 MiB (3594454 bytes)
+
+Desempenho:
+Registros históricos processados: 2000000
+Tempo de carga do filtro: 4,924 segundos
+Tempo de carga do SQLite: 0,000 segundos
+Tempo das consultas: 1,854 segundos
+
+Qualidade das classificações:
+Consultas processadas: 500000
+Classificadas como DEFINITIVAMENTE_DESCONHECIDO (dispensadas): 399668
+Classificadas como POSSIVELMENTE_CONHECIDO (verificações definitivas): 100332
+Encontradas no histórico: 99946
+Alarmes falsos (não encontradas no histórico): 386
+Identificadores realmente desconhecidos: 400054
+Taxa observada de alarmes falsos: 0,096%

@@ -1,0 +1,27 @@
+=== MONITORAMENTO DAS CONSULTAS ===
+
+Consultas processadas: 100000
+Verificações dispensadas: 78982
+Verificações definitivas realizadas: 21018
+Alarmes falsos até agora: 873
+
+Consultas processadas: 200000
+Verificações dispensadas: 158292
+Verificações definitivas realizadas: 41708
+Alarmes falsos até agora: 1644
+
+Consultas processadas: 300000
+Verificações dispensadas: 237613
+Verificações definitivas realizadas: 62387
+Alarmes falsos até agora: 2452
+
+Consultas processadas: 400000
+Verificações dispensadas: 316858
+Verificações definitivas realizadas: 83142
+Alarmes falsos até agora: 3277
+
+Consultas processadas: 500000
+Verificações dispensadas: 395973
+Verificações definitivas realizadas: 104027
+Alarmes falsos até agora: 4081
+

@@ -1,0 +1,71 @@
+=== AVALIAÇÃO EXPERIMENTAL - SENTINELA CYBERSECURITY ===
+
+Dados gerados com semente 42: 2000000 registros históricos e 500000 consultas.
+Cerca de 20% das consultas usam identificadores que estão no histórico.
+Carga do filtro: leitura do arquivo histórico, cálculo dos hashes e marcação dos bits.
+Consultas: leitura, classificação pelo filtro, verificação no SQLite e escrita da saída.
+O banco SQLite é criado uma única vez e usado por todos os cenários.
+Memória do filtro: tamanho do vetor de bits (bytearray) medido com sys.getsizeof.
+Uma execução por cenário. Os tempos podem variar conforme a máquina e a carga de trabalho.
+
+=== CENÁRIO A ===
+
+Quantidade esperada de registros: 2000000
+Registros carregados: 2000000
+Taxa desejada de alarmes falsos: 5,000%
+Vetor de bits (m): 12470449 bits | Funções de hash (k): 4
+Memória do filtro: 1,487 MiB (1558864 bytes)
+Tempo de carga do filtro: 2,848 segundos
+Tempo das consultas: 1,578 segundos
+Consultas dispensadas: 380187
+Verificações definitivas: 119813
+Encontradas no histórico: 99946
+Alarmes falsos: 19867
+Taxa observada de alarmes falsos: 4,966%
+
+
+=== CENÁRIO B ===
+
+Quantidade esperada de registros: 2000000
+Registros carregados: 2000000
+Taxa desejada de alarmes falsos: 1,000%
+Vetor de bits (m): 19170117 bits | Funções de hash (k): 7
+Memória do filtro: 2,285 MiB (2396322 bytes)
+Tempo de carga do filtro: 3,902 segundos
+Tempo das consultas: 1,681 segundos
+Consultas dispensadas: 395973
+Verificações definitivas: 104027
+Encontradas no histórico: 99946
+Alarmes falsos: 4081
+Taxa observada de alarmes falsos: 1,020%
+
+
+=== CENÁRIO C ===
+
+Quantidade esperada de registros: 2000000
+Registros carregados: 2000000
+Taxa desejada de alarmes falsos: 0,100%
+Vetor de bits (m): 28755176 bits | Funções de hash (k): 10
+Memória do filtro: 3,428 MiB (3594454 bytes)
+Tempo de carga do filtro: 4,924 segundos
+Tempo das consultas: 1,854 segundos
+Consultas dispensadas: 399668
+Verificações definitivas: 100332
+Encontradas no histórico: 99946
+Alarmes falsos: 386
+Taxa observada de alarmes falsos: 0,096%
+
+
+=== TABELA COMPARATIVA ===
+
+Cenário Taxa desejada Memória (MiB) k   Carga (s) Consultas (s) Dispensadas Verificações Alarmes falsos Taxa observada
+-----------------------------------------------------------------------------------------------------------------------
+A       5,000%        1,487         4   2,848     1,578         380187      119813       19867          4,966%
+B       1,000%        2,285         7   3,902     1,681         395973      104027       4081           1,020%
+C       0,100%        3,428         10  4,924     1,854         399668      100332       386            0,096%
+
+
+=== TESTES ===
+
+Garantia (RF06): APROVADO - em todos os cenários, os 2000000 registros históricos foram classificados como POSSIVELMENTE_CONHECIDO.
+Verificação definitiva: APROVADO - em todos os cenários, os 99946 identificadores conhecidos das consultas foram ENCONTRADOS.

@@ -1,0 +1,22 @@
+{
+    "arquivo_historico": "data/historico.txt",
+    "arquivo_consultas": "data/consultas.txt",
+    "pasta_saida": "data",
+
+    "quantidade_esperada": 3000000,
+    "taxa_alarmes_falsos_percentual": 1,
+    "intervalo_monitoramento": 100000,
+
+    "gerador": {
+        "quantidade_historico": 3000000,
+        "quantidade_consultas": 500000,
+        "percentual_conhecidos": 20,
+        "semente": 42
+    },
+
+    "experimentos": [
+        {"nome": "A", "quantidade_esperada": 2000000, "taxa_alarmes_falsos_percentual": 5},
+        {"nome": "B", "quantidade_esperada": 2000000, "taxa_alarmes_falsos_percentual": 1},
+        {"nome": "C", "quantidade_esperada": 2000000, "taxa_alarmes_falsos_percentual": 0.1}
+    ]
+}
